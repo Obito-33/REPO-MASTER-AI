@@ -47,7 +47,11 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(request, env) });
     const url = new URL(request.url);
     try {
-      if (url.pathname === "/api/health" && request.method === "GET") return reply({ ok: true, service: "REPO-MASTER-AI", version: "0.1.0" }, request, env);\n      if (url.pathname.startsWith("/api/") && url.pathname !== "/api/health") {\n        if (!env.API_ACCESS_TOKEN) return reply({ error: "API access token is not configured on the server." }, request, env, 503);\n        if (request.headers.get("authorization") !== `Bearer ${env.API_ACCESS_TOKEN}`) return reply({ error: "Unauthorized" }, request, env, 401);\n      }
+      if (url.pathname === "/api/health" && request.method === "GET") return reply({ ok: true, service: "REPO-MASTER-AI", version: "0.1.0" }, request, env);
+      if (url.pathname.startsWith("/api/") && url.pathname !== "/api/health") {
+        if (!env.API_ACCESS_TOKEN) return reply({ error: "API access token is not configured on the server." }, request, env, 503);
+        if (request.headers.get("authorization") !== `Bearer ${env.API_ACCESS_TOKEN}`) return reply({ error: "Unauthorized" }, request, env, 401);
+      }
       if (url.pathname === "/api/repos" && request.method === "GET") {
         const owner = env.GITHUB_OWNER || "Obito-33";
         const repos = await github(`/users/${encodeURIComponent(owner)}/repos?per_page=100&sort=updated`, env);
