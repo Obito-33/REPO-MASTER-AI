@@ -1,5 +1,5 @@
 const $ = (selector) => document.querySelector(selector);
-const state = { repos: [], apiUrl: localStorage.getItem("repoMasterApiUrl") || "", activity: [] };
+const state = { repos: [], apiUrl: localStorage.getItem("repoMasterApiUrl") || "", accessToken: localStorage.getItem("repoMasterAccessToken") || "", activity: [] };
 
 function log(message, kind = "info") {
   state.activity.unshift({ message, kind, time: new Date().toLocaleTimeString() });
@@ -12,7 +12,7 @@ function escapeHtml(value) {
 function api(path, options = {}) {
   if (!state.apiUrl) throw new Error("Set your Worker API URL in Settings first.");
   return fetch(new URL(path, state.apiUrl.endsWith("/") ? state.apiUrl : state.apiUrl + "/"), {
-    ...options, headers: { "content-type": "application/json", ...(options.headers || {}) }
+    ...options, headers: { "content-type": "application/json", ...(state.accessToken ? { authorization: `Bearer ${state.accessToken}` } : {}), ...(options.headers || {}) }
   }).then(async response => {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
@@ -64,13 +64,13 @@ $("#repoList").addEventListener("click", event => {
   if (button) scanRepo(button.dataset.repo, button);
 });
 $("#settingsButton").addEventListener("click", () => {
-  $("#apiUrl").value = state.apiUrl; $("#settingsDialog").showModal();
+  $("#apiUrl").value = state.apiUrl; $("#accessToken").value = state.accessToken; $("#settingsDialog").showModal();
 });
 $("#settingsForm").addEventListener("submit", event => {
   if (event.submitter?.id !== "saveSettings") return;
   event.preventDefault();
   state.apiUrl = $("#apiUrl").value.trim().replace(/\/$/, "");
-  localStorage.setItem("repoMasterApiUrl", state.apiUrl);
+  state.accessToken = $("#accessToken").value.trim();\n  localStorage.setItem("repoMasterApiUrl", state.apiUrl);\n  localStorage.setItem("repoMasterAccessToken", state.accessToken);
   $("#settingsDialog").close(); $("#notice").textContent = "Settings saved. Connect to load your repositories.";
 });
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
