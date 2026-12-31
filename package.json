@@ -1,0 +1,11 @@
+{
+  "name": "repo-master-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile-first AI repository audit and coding workspace",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check public/app.js && node --check worker/src/index.js"
+  }
+}
