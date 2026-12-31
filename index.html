@@ -28,7 +28,7 @@
         <article class="stat"><span>Needs work</span><strong id="pendingCount">—</strong><small>Awaiting audit</small></article>
       </section>
       <section class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Projects</h2></div><button id="refreshButton" class="secondary">↻ Refresh</button></section>
-      <div id="notice" class="notice" role="status">Add your Worker API URL in Settings to connect GitHub.</div>
+      <div id="notice" class="notice" role="status">Add your Backend API URL in Settings to connect GitHub.</div>
       <section id="repoList" class="repo-list"><div class="empty-state"><div class="empty-icon">⌘</div><h3>Your projects will appear here</h3><p>Connect the backend to load repositories from GitHub.</p></div></section>
       <section class="section-heading activity-heading"><div><span class="eyebrow">LIVE WORKLOG</span><h2>Activity</h2></div></section>
       <section id="activity" class="activity"><p class="muted">No activity yet.</p></section>
@@ -38,8 +38,8 @@
   <dialog id="settingsDialog">
     <form method="dialog" id="settingsForm">
       <div class="dialog-head"><div><span class="eyebrow">CONFIGURATION</span><h2>Workspace settings</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
-      <label for="apiUrl">Worker API URL</label><input id="apiUrl" type="url" placeholder="https://your-worker.workers.dev" autocomplete="url"><label for="accessToken">Workspace access token</label><input id="accessToken" type="password" placeholder="Set the same token as API_ACCESS_TOKEN" autocomplete="off">
-      <p class="hint">Keep GitHub and OpenRouter secrets in Cloudflare Worker secrets. The workspace token is only an access gate; do not reuse your GitHub or OpenRouter key.</p>
+      <label for="apiUrl">Worker API URL</label><input id="apiUrl" type="url" placeholder="https://repo-master-ai-production.up.railway.app" autocomplete="url"><label for="accessToken">Workspace access token</label><input id="accessToken" type="password" placeholder="Set the same token as API_ACCESS_TOKEN" autocomplete="off">
+      <p class="hint">Keep GitHub and OpenRouter secrets in Railway Variables. The workspace token is only an access gate; do not reuse your GitHub or OpenRouter key.</p>
       <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button id="saveSettings" class="primary" value="default">Save settings</button></div>
     </form>
   </dialog>
