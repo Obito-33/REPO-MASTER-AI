@@ -1,0 +1,10 @@
+{
+  "name": "REPO-MASTER-AI",
+  "short_name": "RepoMaster",
+  "description": "AI workspace for auditing GitHub repositories",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "icons": []
+}
