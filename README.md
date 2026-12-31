@@ -19,9 +19,9 @@ Mobile-first AI workspace for auditing and improving the repositories in your Gi
 1. Deploy the Worker in `worker/` to Cloudflare.
 2. Set Worker secrets:
    - `GITHUB_TOKEN`: GitHub token with the minimum required repository read/write permissions. Start with read-only until you explicitly enable write operations.
-   - `OPENROUTER_API_KEY`: your OpenRouter key.
+   - `OPENROUTER_API_KEY`: your OpenRouter key.\n   - `API_ACCESS_TOKEN`: a separate long random secret used by the app to protect API calls.
 3. Set Worker variable `GITHUB_OWNER=Obito-33`.
-4. Set the frontend API base URL in Settings after deployment.
+4. Set `ALLOWED_ORIGIN` to the exact deployed frontend origin (for example, your GitHub Pages URL).\n5. In the app Settings, enter the Worker URL and the same `API_ACCESS_TOKEN` value.
 
 Do not paste API keys into source files or commit them. Use Cloudflare secrets.
 
@@ -33,6 +33,6 @@ Serve the repository root with any static HTTP server. The frontend files are un
 
 ## API
 - `GET /api/health`
-- `GET /api/repos` — lists repositories for configured owner.
+- `GET /api/repos` — lists public and private repositories owned by the configured GitHub account (token permissions permitting).
 - `POST /api/scan` — creates a structured repository audit plan using OpenRouter. Body: `{ "repository": "Obito-33/name" }`.
 
