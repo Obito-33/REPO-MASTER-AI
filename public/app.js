@@ -70,7 +70,9 @@ $("#settingsForm").addEventListener("submit", event => {
   if (event.submitter?.id !== "saveSettings") return;
   event.preventDefault();
   state.apiUrl = $("#apiUrl").value.trim().replace(/\/$/, "");
-  state.accessToken = $("#accessToken").value.trim();\n  localStorage.setItem("repoMasterApiUrl", state.apiUrl);\n  localStorage.setItem("repoMasterAccessToken", state.accessToken);
+  state.accessToken = $("#accessToken").value.trim();
+  localStorage.setItem("repoMasterApiUrl", state.apiUrl);
+  localStorage.setItem("repoMasterAccessToken", state.accessToken);
   $("#settingsDialog").close(); $("#notice").textContent = "Settings saved. Connect to load your repositories.";
 });
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
