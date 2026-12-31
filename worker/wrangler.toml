@@ -1,0 +1,10 @@
+name = "repo-master-ai-api"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+
+[vars]
+GITHUB_OWNER = "Obito-33"
+OPENROUTER_MODEL = "openrouter/auto"
+APP_URL = "https://github.com/Obito-33/REPO-MASTER-AI"
+# Set GITHUB_TOKEN and OPENROUTER_API_KEY with: npx wrangler secret put SECRET_NAME
+# Never put secrets in this file.
