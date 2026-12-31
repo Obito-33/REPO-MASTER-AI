@@ -54,8 +54,8 @@ export default {
       }
       if (url.pathname === "/api/repos" && request.method === "GET") {
         const owner = env.GITHUB_OWNER || "Obito-33";
-        const repos = await github(`/users/${encodeURIComponent(owner)}/repos?per_page=100&sort=updated`, env);
-        return reply({ repositories: repos.map(repo => ({ name: repo.name, description: repo.description, visibility: repo.private ? "private" : "public", html_url: repo.html_url, default_branch: repo.default_branch })) }, request, env);
+        const repos = await github("/user/repos?per_page=100&sort=updated&visibility=all&affiliation=owner,collaborator,organization_member", env);
+        return reply({ repositories: repos.filter(repo => repo.owner?.login?.toLowerCase() === owner.toLowerCase()).map(repo => ({ name: repo.name, description: repo.description, visibility: repo.private ? "private" : "public", html_url: repo.html_url, default_branch: repo.default_branch })) }, request, env);
       }
       if (url.pathname === "/api/scan" && request.method === "POST") {
         const body = await request.json().catch(() => ({}));
