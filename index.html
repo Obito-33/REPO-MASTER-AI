@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="AI workspace to audit and improve your GitHub repositories.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./public/styles.css">
+  <title>REPO-MASTER-AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Repo Master home"><span class="brand-mark">R</span><span>REPO<span class="gold">MASTER</span><small>AI WORKSPACE</small></span></a>
+      <button id="settingsButton" class="icon-button" aria-label="Open settings">⚙</button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> REPOSITORY COMMAND CENTER</div>
+        <h1>Build better.<br><span class="gradient">Ship with confidence.</span></h1>
+        <p>Scan your GitHub projects, understand what is missing, and plan the next safe improvements.</p>
+        <div class="hero-actions"><button id="connectButton" class="primary">Connect & scan repositories <span>↗</span></button><span id="connectionState" class="muted">Not connected</span></div>
+      </section>
+      <section class="stats" aria-label="Repository summary">
+        <article class="stat"><span>Repositories</span><strong id="repoCount">—</strong><small>Discovered</small></article>
+        <article class="stat"><span>Audited</span><strong id="auditedCount">0</strong><small>Analysis completed</small></article>
+        <article class="stat"><span>Needs work</span><strong id="pendingCount">—</strong><small>Awaiting audit</small></article>
+      </section>
+      <section class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Projects</h2></div><button id="refreshButton" class="secondary">↻ Refresh</button></section>
+      <div id="notice" class="notice" role="status">Add your Worker API URL in Settings to connect GitHub.</div>
+      <section id="repoList" class="repo-list"><div class="empty-state"><div class="empty-icon">⌘</div><h3>Your projects will appear here</h3><p>Connect the backend to load repositories from GitHub.</p></div></section>
+      <section class="section-heading activity-heading"><div><span class="eyebrow">LIVE WORKLOG</span><h2>Activity</h2></div></section>
+      <section id="activity" class="activity"><p class="muted">No activity yet.</p></section>
+    </main>
+    <footer>REPO-MASTER-AI <span>•</span> Safe automation, step by step</footer>
+  </div>
+  <dialog id="settingsDialog">
+    <form method="dialog" id="settingsForm">
+      <div class="dialog-head"><div><span class="eyebrow">CONFIGURATION</span><h2>Workspace settings</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label for="apiUrl">Worker API URL</label><input id="apiUrl" type="url" placeholder="https://your-worker.workers.dev" autocomplete="url">
+      <p class="hint">Keep GitHub and OpenRouter secrets in Cloudflare Worker secrets. Never enter them here.</p>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button id="saveSettings" class="primary" value="default">Save settings</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="./public/app.js"></script>
+</body>
+</html>
