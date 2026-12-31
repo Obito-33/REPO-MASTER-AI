@@ -1,5 +1,5 @@
 const $ = (selector) => document.querySelector(selector);
-const state = { repos: [], apiUrl: localStorage.getItem("repoMasterApiUrl") || "", accessToken: localStorage.getItem("repoMasterAccessToken") || "", activity: [] };
+const state = { repos: [], apiUrl: localStorage.getItem("repoMasterApiUrl") || window.location.origin, accessToken: localStorage.getItem("repoMasterAccessToken") || "", activity: [] };
 
 function log(message, kind = "info") {
   state.activity.unshift({ message, kind, time: new Date().toLocaleTimeString() });
@@ -10,7 +10,7 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 }
 function api(path, options = {}) {
-  if (!state.apiUrl) throw new Error("Set your Worker API URL in Settings first.");
+  if (!state.apiUrl) throw new Error("Set the Railway backend URL in Settings first.");
   return fetch(new URL(path, state.apiUrl.endsWith("/") ? state.apiUrl : state.apiUrl + "/"), {
     ...options, headers: { "content-type": "application/json", ...(state.accessToken ? { authorization: `Bearer ${state.accessToken}` } : {}), ...(options.headers || {}) }
   }).then(async response => {
